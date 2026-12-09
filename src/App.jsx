@@ -1,7 +1,10 @@
+import { useState } from "react";
 import MenuCard from "./MenuCard.jsx";
 import { menu } from "./menu.js";
 
 function App() {
+  const [randomMenu, setRandomMenu] = useState(null);
+
   return (
     <div className="font-sarabun bg-brand-50 text-slate-800 leading-relaxed min-h-screen">
       <header className="bg-brand-700 text-white text-center px-4 py-10">
@@ -15,6 +18,22 @@ function App() {
       </header>
 
       <main className="max-w-3xl mx-auto px-4 py-6 space-y-4">
+        <section className="bg-white border border-brand-200 px-6 py-4">
+          <h2 className="text-xl font-bold text-brand-700 mb-4">วันนี้กินอะไรดี</h2>
+          <button
+            type="button"
+            onClick={() => setRandomMenu(menu[Math.floor(Math.random() * menu.length)])}
+            className="bg-brand-600 text-white px-4 py-2 hover:bg-brand-700"
+          >
+            🎲 สุ่มเมนูให้หน่อย
+          </button>
+          {randomMenu && (
+            <p className="mt-4 text-brand-700">
+              {randomMenu.name} ราคา {randomMenu.price} บาท
+            </p>
+          )}
+        </section>
+
         <section className="bg-white border border-brand-200 px-6 py-4">
           <h2 className="text-xl font-bold text-brand-700 mb-4">เมนูทั้งหมด</h2>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
